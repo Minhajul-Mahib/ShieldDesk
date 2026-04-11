@@ -22,9 +22,14 @@ ShieldDesk is a SaaS platform that helps small businesses assess, understand, an
 
 Small businesses are the #1 target of cyberattacks — and the least equipped to defend themselves. As a cybersecurity student, I wanted to take what I was learning and turn it into something useful, not just academic. ShieldDesk is my answer to "what would a security consultant actually tell a bakery owner or a dentist's office?"
 
+## 🌐 Live
+
+- **Website:** [shielddeskhq.com](https://shielddeskhq.com)
+- **Email Security Checker:** [shielddeskhq.com/checker](https://shielddeskhq.com/checker)
+
 ## 🚧 Status
 
-Active development. Landing page and email checker tool complete. Preparing for public launch.
+Live and actively developed. Currently expanding the security assessment tools and educational content.
 
 ## 📫 Contact
 
