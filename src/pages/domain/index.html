@@ -1,0 +1,43 @@
+<!--{"title":"Domain Exposure Report","seo":"Domain Exposure Report: what your DNS gives away | ShieldDesk","desc":"Type a domain. See whether anyone can send email as you, which services and AI tools your DNS names, and which lookalike names are registered. Free, read from public DNS in your browser.","path":"/domain/","nav":"domain","scripts":["dns-data.js","dns-engine.js","dns-sample.js","dns-ui.js"],"ld":"app"}-->
+<section class="page-head">
+  <div class="wrap">
+    <h1>Domain Exposure Report</h1>
+    <p class="lede">Type a domain. See whether anyone can send email as you, which services your DNS names, and which near-copies of your name are already registered.</p>
+  </div>
+</section>
+
+<section class="band band--tight">
+  <div class="wrap lamps-app lamps-app--long">
+    <div class="console stack g-20" id="dom-console"></div>
+    <div class="report stack g-32" id="dom-report"></div>
+  </div>
+</section>
+
+<section class="band band--alt">
+  <div class="wrap split">
+    <div class="stack g-24">
+      <div class="sec-head">
+        <h2>Three questions any stranger can ask</h2>
+        <p>None of this needs a password, a scan of your network or your permission. It is all in the public phone book of the internet, and attackers read it before they write the first email.</p>
+      </div>
+      <dl class="defs">
+        <div><span class="lamp lamp--mini is-lit" aria-hidden="true"></span><div><dt>Open to spoofing</dt><dd>Whether SPF, DKIM and DMARC together tell inboxes to refuse mail that fakes your address. Updated for the 2026 revision of DMARC.</dd></div></div>
+        <div><span class="lamp lamp--mini is-lit" aria-hidden="true"></span><div><dt>Tools on show</dt><dd>Ownership records, sender lists and subdomains that name the services you use: mail, payments, e-signature and now AI tools. Each one is a costume a phishing email can wear.</dd></div></div>
+        <div><span class="lamp lamp--mini is-lit" aria-hidden="true"></span><div><dt>Lookalikes live</dt><dd>Near-spellings of your name that someone has already registered, and whether they are set up to send and receive mail.</dd></div></div>
+      </dl>
+    </div>
+    <div class="stack g-16 measure" id="privacy">
+      <h2>Where your typing goes</h2>
+      <p>The questions go from your browser straight to two public DNS services, Cloudflare and Google. They see a domain name being looked up, as they do billions of times a day.</p>
+      <p>ShieldDesk has no server in the path and keeps no log. These pages carry a security policy that forbids them from contacting any other address. You can read it in your browser's developer tools.</p>
+      <h3>What it cannot see</h3>
+      <ul class="plain-list">
+        <li>DKIM keys published under private names. It tries {{n:fp-dkim}} common ones.</li>
+        <li>Whether a dead alias can really be claimed. That depends on the provider.</li>
+        <li>Lookalikes beyond the four dozen spellings it tries, or written in other alphabets.</li>
+        <li>Anything inside your network, your mailboxes or your accounts.</li>
+      </ul>
+      <p class="small">Scoring, fingerprints and limits are written out on the <a href="{{href:method/#domain-score}}">method page</a>.</p>
+    </div>
+  </div>
+</section>

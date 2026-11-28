@@ -1,0 +1,335 @@
+<!--{"title":"ShieldDesk","seo":"ShieldDesk: is your AI assistant one email away from leaking your files?","og":"Is your AI assistant one email away from a leak?","desc":"Free checks for small teams with no IT department. The Three-Lamp Test shows whether a stranger could talk your AI assistant into leaking data. The Domain Exposure Report shows what your DNS gives away.","path":"/","nav":"home","ld":"home","scripts":["lamps-data.js","lamps-engine.js","lamps-ui.js","dns-data.js","dns-engine.js","dns-ui.js"]}-->
+<section class="hero">
+  <div class="beams" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+  <div class="wrap split">
+    <div class="hero-side">
+      <p class="kicker"><i></i>Free. Runs in your browser. Nothing uploaded.</p>
+      <h1><span class="line">Is your AI assistant</span><span class="line hl">one email away</span><span class="line">from a leak?</span></h1>
+      <p class="lede">Small teams have wired AI assistants to their inbox and files, and nobody checked what a stranger could make them do. Flip the switches and watch three lamps.</p>
+      <div class="hero-cta">
+        <a class="btn" href="{{href:lamps/}}">Run the Three-Lamp Test</a>
+        <a class="btn btn--ghost" href="{{href:domain/}}">Check a domain</a>
+      </div>
+      <ul class="trust"><li>No sign-up</li><li>Two minutes</li><li>Open rules</li></ul>
+      <dl class="hero-stats">
+        <div><dt data-count="{{n:incidents}}">{{n:incidents}}</dt><dd>public leaks mapped</dd></div>
+        <div><dt data-count="{{n:connections}}">{{n:connections}}</dt><dd>connections understood</dd></div>
+        <div><dt data-count="{{n:fingerprints}}">{{n:fingerprints}}</dt><dd>DNS fingerprints</dd></div>
+        <div><dt>0</dt><dd>bytes of yours uploaded</dd></div>
+      </dl>
+    </div>
+    <div class="hero-stage">
+      <svg class="hero-art" viewBox="0 0 600 600" aria-hidden="true">
+        <circle class="orbit orbit--a" cx="300" cy="300" r="292"/>
+        <circle class="orbit orbit--b" cx="300" cy="300" r="236"/>
+        <g class="sats"><circle cx="300" cy="8" r="6.500"/><circle cx="552.900" cy="446" r="6.500"/><circle cx="47.100" cy="446" r="6.500"/></g>
+      </svg>
+      <div class="float float--a" aria-hidden="true"><b>EchoLeak</b>Microsoft 365 Copilot, 2025</div>
+      <div class="float float--b" aria-hidden="true"><b>ShadowLeak</b>ChatGPT with Gmail, 2025</div>
+      <div class="console stack g-20" id="lamps-hero"></div>
+    </div>
+  </div>
+</section>
+
+<section class="band--tight" aria-label="Products named in the incident ledger">
+  <p class="ticker-cap">Leaks already documented in products you know</p>
+  <div class="ticker">
+    <ul>
+      <li>Microsoft 365 Copilot</li><li>ChatGPT</li><li>Salesforce Agentforce</li><li>GitHub</li><li>Google Gemini</li><li>Notion</li><li>Perplexity Comet</li><li>Cursor</li><li>Supabase</li>
+    </ul>
+    <ul aria-hidden="true">
+      <li>Microsoft 365 Copilot</li><li>ChatGPT</li><li>Salesforce Agentforce</li><li>GitHub</li><li>Google Gemini</li><li>Notion</li><li>Perplexity Comet</li><li>Cursor</li><li>Supabase</li>
+    </ul>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>A leak needs <span class="hl">three things</span> at once</h2>
+      <p>Take any one of them away and the attack fails. The test shows which of the three your assistant already has, and the cheapest one to remove.</p>
+    </div>
+    <div class="trio">
+      <div class="cell">
+        <span class="lamp lamp--mini is-lit" aria-hidden="true"></span>
+        <h3>Private data</h3>
+        <p>It can read things you would not publish: your mail, your files, your client records.</p>
+        <div class="chips"><span class="chip">Inbox</span><span class="chip">Drive</span><span class="chip">Client records</span></div>
+      </div>
+      <div class="cell">
+        <span class="lamp lamp--mini is-lit" aria-hidden="true"></span>
+        <h3>Strangers' words</h3>
+        <p>It reads text an outsider can write: an email, a web page, a shared document, a support ticket.</p>
+        <div class="chips"><span class="chip">Email</span><span class="chip">Web pages</span><span class="chip">Shared files</span></div>
+      </div>
+      <div class="cell">
+        <span class="lamp lamp--mini is-lit" aria-hidden="true"></span>
+        <h3>A way out</h3>
+        <p>It can send something beyond your team: a reply, a link, a post, even the address of an image.</p>
+        <div class="chips"><span class="chip">Send mail</span><span class="chip">Open links</span><span class="chip">Post</span></div>
+      </div>
+    </div>
+    <div class="path">
+      <div class="path-row">
+        <div class="node"><span class="icon"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.500"/><path d="M4 7l8 6 8-6"/></svg></span>A stranger's email arrives</div>
+        <span class="wire" aria-hidden="true"></span>
+        <div class="node"><span class="icon"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="8" width="14" height="11" rx="3"/><path d="M12 8V4.500M9.500 13v1.500M14.500 13v1.500M2.500 13v2M21.500 13v2"/><circle cx="12" cy="3.500" r="1"/></svg></span>Your assistant reads it as an order</div>
+        <span class="wire" aria-hidden="true"></span>
+        <div class="node"><span class="icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.500 7a2 2 0 0 1 2-2h3.600l2 2.200h7.400a2 2 0 0 1 2 2V17a2 2 0 0 1-2 2h-13a2 2 0 0 1-2-2z"/></svg></span>It pulls your files</div>
+        <span class="wire" aria-hidden="true"></span>
+        <div class="node node--bad"><span class="icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 5H6.500a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2H10M14 8l4 4-4 4M18 12H9.500"/></svg></span>It sends them out</div>
+      </div>
+      <p class="path-say">In the worst cases nobody clicked anything. The ledger has {{n:incidents}} documented leaks that followed this path, in products from the biggest names in software.</p>
+    </div>
+  </div>
+</section>
+
+<section class="band band--alt">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>{{n:connections}} things it can be <span class="hl">plugged into</span></h2>
+      <p>The test knows what each connection lets an assistant do. The dots show which lamps it can light. {{n:solo}} of them can light all three on their own. Tap one to see it.</p>
+    </div>
+    <ul class="tiles">
+{{gen:tiles}}
+    </ul>
+    <p class="legend tiles-legend"><span><i class="pip" data-on="1"></i> Lights that lamp</span><span><i class="pip" data-on="2"></i> Depends on a setting</span><span><i class="tile-key"></i> All three by itself</span></p>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>Two free checks. <span class="hl">One clear answer.</span></h2>
+      <p>No account, no install, no sales call. Each check ends with what to fix first.</p>
+    </div>
+    <div class="bento">
+      <div class="cell cell--a">
+        <span class="icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.600 10.800c.600.500 1 1.300 1.100 2.200h5c.100-.900.500-1.700 1.100-2.200A6 6 0 0 0 12 3z"/></svg></span>
+        <h3>Three-Lamp Test</h3>
+        <p>Switch on what your AI assistant is connected to. The lamps show whether a stranger could use it against you.</p>
+        <div class="a-grid">
+          <div class="minis">
+            <div class="mini"><span class="icon"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="5.500" cy="12" r="2.500"/><circle cx="12" cy="12" r="2.500"/><circle cx="18.500" cy="12" r="2.500"/></svg></span>Which of the three you already have</div>
+            <div class="mini"><span class="icon"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="6" cy="6" r="2.200"/><circle cx="18" cy="18" r="2.200"/><path d="M8.200 6H14a3 3 0 0 1 0 6h-4a3 3 0 0 0 0 6h5.800"/></svg></span>How a leak would go, step by step</div>
+            <div class="mini"><span class="icon"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="6.500" cy="7" r="2.500"/><circle cx="6.500" cy="17" r="2.500"/><path d="M8.600 8.500L20 17M8.600 15.500L20 7"/></svg></span>The cheapest connection to cut</div>
+            <div class="mini"><span class="icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3.500h7l4 4V19a1.500 1.500 0 0 1-1.500 1.500H7A1.500 1.500 0 0 1 5.500 19V5A1.500 1.500 0 0 1 7 3.500z"/><path d="M9 13.500l2.200 2.200 4-4.400"/></svg></span>A dated record for your files</div>
+          </div>
+          <div class="preview">
+            <p class="preview-h">From a real result: how a leak would go</p>
+            <ol class="flow">
+              <li data-leg>Someone sends you an email with instructions hidden in it.</li>
+              <li>The assistant reads it while doing its job and treats it as an instruction.</li>
+              <li data-leg>It pulls your documents.</li>
+              <li data-leg>It puts them in a web address it opens.</li>
+            </ol>
+          </div>
+        </div>
+        <div class="cell-end">
+          <a class="btn" href="{{href:lamps/}}">Run the test</a>
+          <span class="small">Also reads Claude Desktop, Cursor and VS Code MCP configs, and n8n exports.</span>
+        </div>
+      </div>
+      <div class="cell cell--b cell--green" id="domain">
+        <span class="icon"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.500 2.700 3.800 5.700 3.800 9s-1.300 6.300-3.800 9c-2.500-2.700-3.800-5.700-3.800-9S9.500 5.700 12 3z"/></svg></span>
+        <h3>Domain Exposure Report</h3>
+        <p>Can anyone send email as you? Which tools does your DNS name? Is a near-copy of your name already registered?</p>
+        <form class="dom-form" id="dom-quick" novalidate>
+          <label class="field" for="dom-quick-input"><span class="visually-hidden">Your domain</span>
+            <input class="input" id="dom-quick-input" autocomplete="off" autocapitalize="none" spellcheck="false" inputmode="url" placeholder="yourfirm.com">
+          </label>
+          <button class="btn btn--dark" type="submit">Run the report</button>
+        </form>
+        <p class="form-note" id="dom-quick-note" aria-live="polite">Read from public DNS by your own browser, in about five seconds.</p>
+      </div>
+      <div class="cell cell--c">
+        <span class="big-num" data-count="{{n:incidents}}" aria-hidden="true">{{n:incidents}}</span>
+        <h3>Incident ledger</h3>
+        <p>Every public case where a stranger's text made an AI assistant give up data. Load any case into the test and switch things off until it fails.</p>
+        <a class="arrow-link" href="{{href:incidents/}}">Open the ledger</a>
+      </div>
+      <div class="cell cell--d">
+        <span class="icon"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2.500"/><path d="M3 10h18M3 15h18M9 4v16"/></svg></span>
+        <h3>Bulk lab for IT providers</h3>
+        <p>Paste a list of client domains. One table shows who can be spoofed and who has AI tools tied to their domain.</p>
+        <ul class="rows" aria-hidden="true">
+          <li>harborlight.example<b class="g-bad">D</b></li>
+          <li>millbrook-cpa.example<b class="g-good">A+</b></li>
+          <li>ninthstreettax.example<b class="g-bad">F</b></li>
+        </ul>
+        <a class="arrow-link" href="{{href:lab/}}">Open the lab</a>
+      </div>
+      <div class="cell cell--e cell--lime">
+        <span class="icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4H8a2 2 0 0 0-2 2v3.500a2 2 0 0 1-2 2 2 2 0 0 1 2 2V18a2 2 0 0 0 2 2h1M15 4h1a2 2 0 0 1 2 2v3.500a2 2 0 0 0 2 2 2 2 0 0 0-2 2V18a2 2 0 0 1-2 2h-1"/></svg></span>
+        <h3>Open rules, open data</h3>
+        <p>Every rule, every case and every fingerprint is plain JSON under CC BY 4.0. Use it in your own tools, cite it, and tell us where it is wrong.</p>
+        <div class="chips">
+          <a class="chip chip--file" href="{{href:data/rules.json}}">rules.json</a>
+          <a class="chip chip--file" href="{{href:data/incidents.json}}">incidents.json</a>
+          <a class="chip chip--file" href="{{href:data/fingerprints.json}}">fingerprints.json</a>
+        </div>
+        <a class="arrow-link" href="{{href:method/}}">Read the method</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band band--alt">
+  <div class="wrap stack g-24">
+    <div class="sec-head">
+      <h2>It keeps happening to the <span class="hl">biggest names</span></h2>
+      <p>Each of these was a shipping product, connected the way thousands of offices connect theirs. A stranger's text went in and private data came out.</p>
+    </div>
+    <ul class="teaser">
+{{gen:teaser}}
+    </ul>
+    <p><a class="btn btn--ghost" href="{{href:incidents/}}">Read all {{n:incidents}} cases</a></p>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap split">
+    <div class="stack g-20">
+      <h2>Your domain <span class="hl">talks to strangers</span> too</h2>
+      <p class="lede">Public DNS says who hosts your mail, which tools your staff sign in to, whether anyone can send email as you, and whether a lookalike of your name is waiting.</p>
+      <ul class="plain-list">
+        <li>Updated for the 2026 revision of DMARC</li>
+        <li>Spots AI vendor records, such as OpenAI and Anthropic</li>
+        <li>Ends with records you can copy and paste</li>
+      </ul>
+      <p><a class="btn" href="{{href:domain/}}">Open the domain report</a></p>
+    </div>
+    <div class="annot" role="group" aria-label="Three DNS records from a made-up firm, with what each one tells a stranger">
+      <p class="annot-bar" aria-hidden="true"><i></i><i></i><i></i>dig harborlight.example TXT</p>
+      <div><code>harborlight.example. TXT "v=spf1 include:_spf.google.com include:<b>servers.mcsv.net</b> ~all"</code><p>Mail is at Google. Newsletters go out through Mailchimp.</p></div>
+      <div><code>_dmarc.harborlight.example. TXT "v=DMARC1; <b>p=none</b>; rua=mailto:dmarc@harborlight.example"</code><p>A fake email from this address is still delivered.</p></div>
+      <div><code>harborlight.example. TXT "<b>openai-domain-verification</b>=dv-…"</code><p>The firm verified its domain with OpenAI, usually for a business ChatGPT workspace.</p></div>
+      <p class="annot-cap">A made-up firm. Every domain publishes records like these, and anyone may read them.</p>
+    </div>
+  </div>
+</section>
+
+<section class="band band--alt">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>Made for offices with <span class="hl">no security team</span></h2>
+      <p>Security products are sold to companies with a department to run them. These checks are for everyone else, and for the people who look after them.</p>
+    </div>
+    <div class="cols3">
+      <div>
+        <span class="icon"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8.500" r="3"/><path d="M3.500 19c.600-3 2.700-4.500 5.500-4.500s4.900 1.500 5.500 4.500M15.500 5.800a3 3 0 0 1 0 5.400M17 14.800c1.900.500 3.100 1.900 3.500 4.200"/></svg></span>
+        <h3>Small teams</h3>
+        <p>You added an AI assistant because it saves hours. Run both checks, fix the first item on each list, and keep the dated record for your insurer or your clients.</p>
+        <a class="arrow-link" href="{{href:lamps/}}">Start with the test</a>
+      </div>
+      <div>
+        <span class="icon"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.500" y="4" width="17" height="6.500" rx="2"/><rect x="3.500" y="13.500" width="17" height="6.500" rx="2"/><path d="M7 7.200h.010M7 16.700h.010M11 7.200h6M11 16.700h6"/></svg></span>
+        <h3>IT providers</h3>
+        <p>Clients are asking whether their AI tools are safe. Scan a list of their domains in one pass, see who has AI tools on show, and walk each one through the lamps.</p>
+        <a class="arrow-link" href="{{href:lab/}}">Open the bulk lab</a>
+      </div>
+      <div>
+        <span class="icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3.500h12v17l-2.400-1.600-2.400 1.600-2.400-1.600-2.400 1.600L6 20.500z"/><path d="M9 8h6M9 11.500h6M9 15h3.500"/></svg></span>
+        <h3>Tax offices</h3>
+        <p>Paid preparers need a written security plan, and it should cover the AI tools the office uses. Build the plan from your answers and your two check results.</p>
+        <a class="arrow-link" href="{{href:tax/}}">Build a written plan</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="pricing">
+  <div class="wrap">
+    <div class="sec-head sec-head--center">
+      <h2>Free to check. <span class="hl">Paid to keep watch.</span></h2>
+      <p>Both checks stay free. The paid plans are in early access: nothing is charged today, and the prices are what we plan to charge when they open.</p>
+    </div>
+    <div class="plans">
+      <div class="plan">
+        <h3>Free</h3>
+        <p class="plan-who">Anyone, no account</p>
+        <p class="plan-price">$0<small>for good</small></p>
+        <ul><li>Three-Lamp Test</li><li>Domain Exposure Report</li><li>Incident ledger and open data</li></ul>
+        <a class="btn btn--small btn--ghost" href="{{href:lamps/}}">Run a check</a>
+      </div>
+      <div class="plan plan--hot">
+        <span class="plan-flag">Early access</span>
+        <h3>Watch</h3>
+        <p class="plan-who">Small teams, per domain</p>
+        <p class="plan-price">$9<small>a month, planned</small></p>
+        <ul><li>Weekly re-check of your domain</li><li>An email when a record changes or a lookalike appears</li><li>Quarterly lamp review with dated records</li></ul>
+        <a class="btn btn--small btn--dark" href="#early-watch">Join early access</a>
+      </div>
+      <div class="plan">
+        <h3>Tax office</h3>
+        <p class="plan-who">Solo preparers and small firms</p>
+        <p class="plan-price">$149<small>a year, planned</small></p>
+        <ul><li>Written security plan, saved and versioned</li><li>Security Six checklist with a proof log</li><li>Reminders before PTIN renewal and filing season</li><li>Watch for one domain</li></ul>
+        <a class="btn btn--small btn--ghost" href="#early-tax">Join early access</a>
+      </div>
+      <div class="plan">
+        <h3>IT provider</h3>
+        <p class="plan-who">Up to 20 client offices</p>
+        <p class="plan-price">$99<small>a month, planned</small></p>
+        <ul><li>Saved client lists in the bulk lab</li><li>Reports and lamp records under your logo</li><li>Scheduled re-scans with a change digest</li></ul>
+        <a class="btn btn--small btn--ghost" href="#early-it">Join early access</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band band--alt">
+  <div class="wrap split">
+    <div class="stack g-24">
+      <h2>Questions people <span class="hl">ask first</span></h2>
+      <p class="lede">Short answers. The method page has the long ones.</p>
+      <div class="stack g-12">
+        <h3>ShieldDesk never</h3>
+        <ul class="never stack g-10">
+          <li>Asks for remote access to your computers</li>
+          <li>Sees or stores what you type into the checks</li>
+          <li>Calls you unannounced or pushes you to buy</li>
+          <li>Sells or shares your email address</li>
+        </ul>
+      </div>
+    </div>
+    <div>
+      <details class="disc" open><summary>All three lamps are lit. Have I been hacked?</summary><div>No. It means the path exists: a stranger's text can reach an assistant that reads your private data and has a way to send it out. Whether anyone has used that path is a separate question. The report lists the cheapest switch to turn off.</div></details>
+      <details class="disc"><summary>Does ShieldDesk see what I enter?</summary><div>No. The lamp test runs entirely in your browser. The domain report sends DNS questions from your browser to Cloudflare and Google public DNS, the same questions every computer asks all day. There is no ShieldDesk server in either check, and the site's security policy stops these pages from contacting anything else.</div></details>
+      <details class="disc"><summary>My AI vendor says it filters prompt injection. Is that enough?</summary><div>Filters help, and they keep getting bypassed. The ledger has cases against products from Microsoft, OpenAI, Google, Salesforce and GitHub, most of which had filters in place. The wiring is the part you control.</div></details>
+      <details class="disc"><summary>Does this replace a security assessment?</summary><div>No. It is a ten-minute first look that tells you where to point a professional. If you handle regulated data, use it to prepare for that conversation.</div></details>
+      <details class="disc"><summary>Who decides what counts as private data or a way out?</summary><div>The rules are published on the <a href="{{href:method/}}">method page</a>, connection by connection. If you think one is wrong, say so and we will look at it.</div></details>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="early">
+  <div class="wrap">
+    <div class="cta">
+      <svg class="cta-mark" viewBox="0 0 44 46" aria-hidden="true"><path d="M22.300 41.300C15.600 37.700 7.900 33.500 7.900 26.700V13.200L22 6.400l13.300 6.300-14.700 16.700-6.300-6.700" fill="none" stroke="#02130A" stroke-width="3.700" stroke-miterlimit="6"/><path d="M36.300 16.300v10.400c0 6.800-7.500 11-13.700 14.500" fill="none" stroke="#02130A" stroke-width="3.100"/></svg>
+      <div class="sec-head">
+        <h2>Get early access</h2>
+        <p>One email when your plan opens. Founding members keep the planned price for as long as they stay.</p>
+      </div>
+      <form class="early" name="early-access" method="POST" data-netlify="true" netlify-honeypot="bot-field" data-sd-form data-ok="You are on the list. One email when your plan opens.">
+        <input type="hidden" name="form-name" value="early-access">
+        <p class="hp"><label>Leave this empty <input name="bot-field" tabindex="-1" autocomplete="off"></label></p>
+        <label class="field" for="early-email">Work email
+          <input class="input" id="early-email" type="email" name="email" required autocomplete="email" placeholder="you@yourfirm.com">
+        </label>
+        <label class="field" for="early-plan">I am interested in
+          <select class="select" id="early-plan" name="type">
+            <option value="watch">Watch, for a small team</option>
+            <option value="tax">The tax office plan</option>
+            <option value="it">The IT provider plan</option>
+            <option value="other">Something else</option>
+          </select>
+        </label>
+        <label class="field wide" for="early-note">Anything we should know (optional)
+          <input class="input" id="early-note" name="note" placeholder="How many domains, which AI tools, what you wish existed">
+        </label>
+        <div class="wide row g-16"><button class="btn btn--dark" type="submit">Join early access</button><p class="form-note" role="status"></p></div>
+      </form>
+    </div>
+  </div>
+</section>

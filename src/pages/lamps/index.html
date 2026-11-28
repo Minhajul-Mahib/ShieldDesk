@@ -1,0 +1,73 @@
+<!--{"title":"Three-Lamp Test","seo":"Three-Lamp Test: check your AI assistant for the lethal trifecta | ShieldDesk","desc":"Switch on what your AI assistant is connected to. Three lamps show whether a stranger could talk it into leaking your data. Free, runs in your browser, nothing uploaded.","path":"/lamps/","nav":"lamps","scripts":["lamps-data.js","lamps-engine.js","lamps-ui.js"],"ld":"app"}-->
+<section class="band band--tight">
+  <div class="wrap stack g-16">
+    <h1>The Three-Lamp Test</h1>
+    <p class="lede">Switch on what your AI assistant is connected to. Three lamps show whether a stranger could talk it into handing over your data. Nothing you enter leaves this page.</p>
+  </div>
+</section>
+
+<section class="band band--tight band--app">
+  <div class="wrap lamps-app">
+    <div class="console stack g-20" id="lamps-console"></div>
+    <div class="report stack g-32" id="lamps-report"></div>
+  </div>
+</section>
+
+<section class="band band--alt" id="meaning">
+  <div class="wrap split">
+    <div class="stack g-24">
+      <div class="sec-head">
+        <h2>What each lamp means</h2>
+        <p>A language model follows instructions in the text it reads. If a stranger wrote the text, the stranger gave the instructions. This is called prompt injection, and nobody has a reliable filter for it yet. What you can control is the wiring.</p>
+      </div>
+      <dl class="defs">
+        <div><span class="lamp lamp--mini is-lit" aria-hidden="true"></span><div><dt>Private data</dt><dd>Anything it can read that you would not put on your website: email, client files, your books, a database, saved logins.</dd></div></div>
+        <div><span class="lamp lamp--mini is-lit" aria-hidden="true"></span><div><dt>Strangers' words</dt><dd>Any text an outsider can put in front of it: an incoming email, a web page, a PDF, a calendar invite, a support ticket. The assistant cannot reliably tell their words from yours.</dd></div></div>
+        <div><span class="lamp lamp--mini is-lit" aria-hidden="true"></span><div><dt>A way out</dt><dd>Any way for it to send information beyond your team: sending email, opening a web address, posting a message, showing a link or image that loads from somewhere else.</dd></div></div>
+      </dl>
+    </div>
+    <figure class="fig">
+      <svg viewBox="0 0 560 410" role="img" aria-label="A stranger's email reaches the assistant, the assistant reads private data, and sends it out. Each of the three arrows is one lamp.">
+        <defs><marker id="ah" viewBox="0 0 10 10" refX="8.500" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" fill="currentColor"/></marker></defs>
+        <g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="280" cy="32" r="13"/><path d="M256 70c2-13 12-19 24-19s22 6 24 19"/>
+          <path d="M280 84v62" marker-end="url(#ah)"/>
+          <rect x="176" y="152" width="208" height="72" rx="10"/>
+          <path d="M132 300 214 228" marker-end="url(#ah)"/>
+          <path d="M346 228 428 300" marker-end="url(#ah)"/>
+          <path d="M72 318h28l9 11h34v38H72z"/>
+          <circle cx="452" cy="342" r="26"/><path d="M426 342h52M452 316c9 9 9 43 0 52M452 316c-9 9-9 43 0 52"/>
+        </g>
+        <g fill="#FFB52E" stroke="currentColor" stroke-width="2"><circle cx="280" cy="112" r="11"/><circle cx="172" cy="265" r="11"/><circle cx="388" cy="265" r="11"/></g>
+        <g fill="#231903" font-size="13" font-weight="800" text-anchor="middle"><text x="280" y="116.500">1</text><text x="172" y="269.500">2</text><text x="388" y="269.500">3</text></g>
+        <g fill="currentColor" font-size="15">
+          <text x="306" y="38" font-weight="700">A stranger</text>
+          <text x="302" y="108">sends an email with</text><text x="302" y="127">instructions hidden in it</text>
+          <text x="280" y="194" text-anchor="middle" font-weight="700" font-size="17">Your AI assistant</text>
+          <text x="150" y="258" text-anchor="end">reads your</text><text x="150" y="277" text-anchor="end">private data</text>
+          <text x="410" y="258">sends it</text><text x="410" y="277">out</text>
+          <text x="108" y="394" text-anchor="middle" font-weight="700">Files, mail, records</text>
+          <text x="452" y="394" text-anchor="middle" font-weight="700">Anywhere outside</text>
+        </g>
+      </svg>
+      <figcaption>Each numbered arrow is one lamp. Take away any one arrow and the stranger's plan stops working. That is the whole idea.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap split">
+    <div class="stack g-16 measure">
+      <h2>Where the idea comes from</h2>
+      <p>Security researcher Simon Willison named the three ingredients the lethal trifecta in June 2025, after watching the same leak appear in one AI product after another. Meta's security team later wrote it as a rule of thumb, the Agents Rule of Two: an assistant may have any two of the three, and needs a person in the loop if it has all three.</p>
+      <p>ShieldDesk turns that into a test anyone can run. The rules behind it are open: every connection, and which lamps it can light, is listed on the <a href="{{href:method/}}">method page</a> and free to reuse.</p>
+      <p class="small">Sources: <a href="https://simonwillison.net/2025/Jun/16/the-lethal-trifecta/" rel="noopener">Simon Willison, The lethal trifecta for AI agents</a>. <a href="https://ai.meta.com/blog/practical-ai-agent-security/" rel="noopener">Meta, Agents Rule of Two</a>.</p>
+    </div>
+    <div class="stack g-16 measure" id="test-limits">
+      <h2>What this test cannot know</h2>
+      <p>It knows what you tell it. It cannot see your real settings, your vendor's defences, or how carefully people read what they approve.</p>
+      <p>A dark lamp is a good sign, not a guarantee. A lit set of three does not mean you have been attacked. It means the path exists, and the incidents in the <a href="{{href:incidents/}}">ledger</a> show that people do find such paths.</p>
+      <p>If client or patient data is involved, write the result into your security plan. Tax offices can do that on the <a href="{{href:tax/}}">tax office page</a>.</p>
+    </div>
+  </div>
+</section>

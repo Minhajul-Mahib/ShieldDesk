@@ -1,0 +1,27 @@
+# ShieldDesk
+
+> Free, browser-based security checks for small teams with no IT department. The Three-Lamp Test shows whether a stranger could talk an AI assistant into leaking private data (the "lethal trifecta": private data, untrusted content, a way out). The Domain Exposure Report shows what a domain's public DNS gives away: email spoofability, the services and AI tools it names, and registered lookalike names.
+
+Both checks run in the visitor's browser. Nothing entered is uploaded to ShieldDesk. The rules and data are open under CC BY 4.0.
+
+## Tools
+
+- [Three-Lamp Test](https://shielddeskhq.com/lamps/): switch on what an AI assistant is connected to; three lamps show private data, strangers' words (untrusted input) and a way out (exfiltration path), with the cheapest fix.
+- [Domain Exposure Report](https://shielddeskhq.com/domain/): SPF, DKIM, DMARC (2026 revision, RFC 9989), DNSSEC, CAA, dead aliases, SaaS and AI vendor records, lookalike domains.
+- [Bulk lab](https://shielddeskhq.com/lab/): the domain check for a list of client domains, for IT providers and MSPs.
+- [Written security plan for tax offices](https://shielddeskhq.com/tax/): a WISP builder based on the FTC Safeguards Rule and IRS Publications 4557 and 5708, with an AI tools section.
+
+## Reference
+
+- [Incident ledger](https://shielddeskhq.com/incidents/): public cases where prompt injection made an AI assistant leak data (EchoLeak, ShadowLeak, AgentFlayer, ForcedLeak, GitLost and others), each mapped to the three lamps, with sources.
+- [Method](https://shielddeskhq.com/method/): the rule table, the mapping to Meta's Agents Rule of Two, domain scoring, and limits.
+
+## Open data (CC BY 4.0)
+
+- [rules.json](https://shielddeskhq.com/data/rules.json): connections and which lamps each can light
+- [incidents.json](https://shielddeskhq.com/data/incidents.json): the incident ledger
+- [fingerprints.json](https://shielddeskhq.com/data/fingerprints.json): DNS record patterns mapped to services
+
+## Credit
+
+The lethal trifecta was named by Simon Willison (June 2025). The Agents Rule of Two is from Meta (October 2025).

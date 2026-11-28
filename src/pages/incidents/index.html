@@ -1,0 +1,30 @@
+<!--{"title":"Incident ledger","seo":"AI assistant data leak incidents, mapped to the lethal trifecta | ShieldDesk","desc":"A ledger of public cases where a stranger's text made an AI assistant give up private data: EchoLeak, ShadowLeak, ForcedLeak, GitLost and more. Each one mapped to the three lamps, with sources.","path":"/incidents/","nav":"incidents","scripts":[],"ld":"dataset","ld_name":"ShieldDesk incident ledger: AI assistant data leaks mapped to the lethal trifecta","ld_files":["incidents.json"]}-->
+<section class="page-head">
+  <div class="wrap">
+    <h1>Incident ledger</h1>
+    <p class="lede">Public cases where a stranger's text made an AI assistant give up private data. Each one is mapped to the three lamps, so you can see the wire that should have been cut.</p>
+    <p class="small">{{n:incidents}} cases. Last added {{n:latest}}. Free to reuse under CC BY 4.0: <a href="{{href:data/incidents.json}}">incidents.json</a></p>
+  </div>
+</section>
+
+<section class="band band--tight">
+  <div class="wrap ledger">
+{{gen:incidents}}
+  </div>
+</section>
+
+<section class="band band--alt">
+  <div class="wrap split">
+    <div class="stack g-16 measure">
+      <h2>How to read it</h2>
+      <p>Most of these were found by researchers and fixed by the vendor before anyone is known to have used them. They are here because they show a pattern, and a pattern is not fixed by one patch.</p>
+      <p>Every case has the same three parts. Text from an outsider reached the assistant. The assistant could read something private. The assistant had some way to send it out. In several cases the way out was only an image address, which the test shows as a flickering lamp.</p>
+      <p>Pick a case and load its wiring in the test. Then switch things off until a lamp goes dark. That is the fix the vendor shipped, or the one you can apply yourself today.</p>
+    </div>
+    <div class="stack g-16 measure">
+      <h2>What is left out</h2>
+      <p>Attacks that only make a model say something rude or wrong. Cases with no public write-up. Anything that could not be traced to a named source.</p>
+      <p>If you know a case that belongs here, send it through the <a href="{{href:#early}}">contact form</a> with a link to the source.</p>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,5 @@
+Contact: https://shielddeskhq.com/#early
+Expires: {{expires}}
+Preferred-Languages: en
+Canonical: https://shielddeskhq.com/.well-known/security.txt
+Policy: https://shielddeskhq.com/method/#limits

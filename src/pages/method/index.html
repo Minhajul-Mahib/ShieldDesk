@@ -1,0 +1,160 @@
+<!--{"title":"Method and open data","seo":"Method and open data: how the Three-Lamp Test and the domain grade work | ShieldDesk","desc":"The rules behind the Three-Lamp Test, how it maps to the lethal trifecta and Meta's Agents Rule of Two, how the domain grade is scored, what neither check can see, and the open data files.","path":"/method/","nav":"method","scripts":[],"ld":"dataset","ld_name":"ShieldDesk Three-Lamp rules and DNS fingerprints","ld_files":["rules.json","fingerprints.json"]}-->
+<section class="page-head">
+  <div class="wrap">
+    <h1>Method and open data</h1>
+    <p class="lede">How both checks reach their verdicts, what they cannot see, and the data files behind them. If a rule looks wrong to you, it probably deserves a second look from us.</p>
+    <nav class="toc" aria-label="On this page">
+      <a href="#lamp-rules">Lamp rules</a><a href="#verdicts">Verdicts</a><a href="#rule-of-two">Rule of Two</a><a href="#domain-score">Domain grade</a><a href="#fingerprints">Fingerprints</a><a href="#limits">Limits</a><a href="#data">Data files</a><a href="#sources">Sources</a>
+    </nav>
+  </div>
+</section>
+
+<section class="band band--tight">
+  <div class="wrap stack g-48">
+
+    <div class="section" id="lamp-rules">
+      <div class="prose">
+        <h2>Which connection lights which lamp</h2>
+        <p>The test asks one thing about each connection: what does it let the assistant do. A connection can let it read something private, read something an outsider wrote, send something beyond your team, or more than one of these.</p>
+        <p>A filled mark means the connection always does it. A ring means it depends on a setting, on who shares files with you, or on a vendor's defence holding. Rings show on the console as a flickering lamp.</p>
+      </div>
+      <p class="legend"><span><i class="mark mark--yes"></i> Always</span><span><i class="mark mark--maybe"></i> Depends</span></p>
+      <div class="tbl-wrap">
+        <table class="tbl rules-tbl">
+          <thead><tr><th>Connection</th><th>Setting</th><th>Private data</th><th>Strangers' words</th><th>A way out</th></tr></thead>
+          <tbody>
+{{gen:rules}}
+          </tbody>
+        </table>
+      </div>
+      <p class="small">Rule set version {{n:rules-version}}, {{n:connections}} connections. The same table as data: <a href="{{href:data/rules.json}}">rules.json</a></p>
+    </div>
+
+    <div class="section" id="verdicts">
+      <div class="prose">
+        <h2>How the lamps become a verdict</h2>
+        <ul>
+          <li><strong>All three lit.</strong> Private data, strangers' words and a way out are all certain, and the assistant does not stop to ask before it acts. A stranger needs no access to anything of yours. This is the lethal trifecta.</li>
+          <li><strong>All three, held back.</strong> The three ingredients are there, but either a person approves every send, post and payment, or one lamp only flickers. The path exists and something still stands in it.</li>
+          <li><strong>Two of three.</strong> One lamp is dark. The report names the kind of connection that would complete the set, so you know what not to add.</li>
+          <li><strong>One or none.</strong> The combination is not possible with this wiring.</li>
+        </ul>
+        <p>The report then tries every single switch, and every pair, to find the smallest change that takes a lamp out. It ranks them by how much you would lose.</p>
+      </div>
+      <div class="tbl-wrap">
+        <table class="tbl">
+          <thead><tr><th>Common setup</th><th>What it is</th><th>Verdict</th></tr></thead>
+          <tbody>
+{{gen:presets}}
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="section" id="rule-of-two">
+      <div class="prose">
+        <h2>How it maps to the Agents Rule of Two</h2>
+        <p>Meta's security team published the Agents Rule of Two in October 2025. Within one session an agent should have no more than two of these three properties, and if it needs all three it should not run without a person supervising.</p>
+        <ul>
+          <li><strong>A, it processes untrustworthy input.</strong> Our lamp: strangers' words.</li>
+          <li><strong>B, it can reach sensitive systems or private data.</strong> Our lamp: private data.</li>
+          <li><strong>C, it can change state or communicate externally.</strong> Our lamp: a way out. The test also counts actions that change things, such as paying or deleting, under C.</li>
+        </ul>
+        <p>The lethal trifecta, named by Simon Willison in June 2025, is the case where C is specifically a route for data to leave. The lamps follow his wording because it is the one a non-technical person can picture.</p>
+      </div>
+    </div>
+
+    <div class="section" id="domain-score">
+      <div class="prose">
+        <h2>How the domain grade is built</h2>
+        <p>The grade measures controls only: things you can switch on. Services on show and lookalike names are reported beside it and never scored, because a domain can do everything right and still have a squatter next door.</p>
+      </div>
+      <div class="tbl-wrap">
+        <table class="tbl">
+          <thead><tr><th>Control</th><th>Points</th><th>How they are earned</th></tr></thead>
+          <tbody>
+            <tr><td>DMARC</td><td class="nowrap">35</td><td>Reject 35, quarantine 28, watch-only 10, none 0. A policy applied to part of the mail earns seven tenths. Minus 3 with no report address, minus 5 when subdomains are left open.</td></tr>
+            <tr><td>SPF</td><td class="nowrap">20</td><td>Ends in <code>-all</code> 20, in <code>~all</code> 19, no opinion or no ending 8, allow-all or missing 0. More than ten lookups caps it at 8.</td></tr>
+            <tr><td>DKIM</td><td class="nowrap">15</td><td>A working key under a common name 15, a short key 11, keys exist but could not be confirmed 8, nothing published 0.</td></tr>
+            <tr><td>Encrypted delivery</td><td class="nowrap">8</td><td>MTA-STS record 5, TLS reporting 3.</td></tr>
+            <tr><td>DNSSEC</td><td class="nowrap">8</td><td>A DS record exists at the parent.</td></tr>
+            <tr><td>CAA</td><td class="nowrap">6</td><td>Any CAA record at the domain.</td></tr>
+            <tr><td>No dead aliases</td><td class="nowrap">8</td><td>None of the {{n:subs}} common subdomains points at a name that no longer exists.</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="prose">
+        <p>Two ceilings apply. With no valid DMARC record the total stops at 54. With a watch-only policy it stops at 62. Without enforcement, the rest does not keep fakes out.</p>
+        <p>Grades: A+ from 95, A from 85, B from 70, C from 55, D from 40, F below. A domain that receives no mail gets the DKIM and delivery points automatically, and is told to publish an empty SPF record, a reject policy and a null MX.</p>
+        <p>The report follows the 2026 revision of DMARC (RFC 9989, 9990 and 9991). It flags the retired <code>pct</code>, <code>rf</code> and <code>ri</code> tags, reads <code>t=y</code> as a test, and suggests <code>np=</code> for subdomains that do not exist.</p>
+      </div>
+    </div>
+
+    <div class="section" id="fingerprints">
+      <div class="prose">
+        <h2>How a record becomes a service name</h2>
+        <p>Many services ask you to publish a record to prove you own your domain. The record stays public afterwards, and its first few characters name the service. The report matches those, and a few other giveaways.</p>
+        <ul>
+          <li>{{n:fp-txt}} ownership records, such as <code>openai-domain-verification=</code> or <code>MS=</code></li>
+          <li>{{n:fp-spf}} sender lists inside SPF, such as <code>include:servers.mcsv.net</code></li>
+          <li>{{n:fp-mx}} mail hosts and filters, from the MX records</li>
+          <li>{{n:fp-web}} alias targets, from {{n:subs}} common subdomains such as <code>status</code> and <code>support</code></li>
+          <li>{{n:fp-ns}} DNS hosts, {{n:fp-rua}} DMARC report readers and {{n:fp-dkim}} DKIM selector names</li>
+        </ul>
+        <p>AI tools get their own group. Today that means ownership records for OpenAI, Anthropic and Cursor, a publisher key for the MCP Registry (<code>v=MCPv1</code>) and an agent discovery record at <code>_agent</code>. The report shows only the start of each record, never the token.</p>
+        <p>Lookalike names are made by swapping the ending, dropping, doubling or swapping a letter, replacing a character with one that looks like it, and adding words such as login or secure. A name counts as registered when it has name servers.</p>
+      </div>
+    </div>
+
+    <div class="section" id="limits">
+      <div class="prose">
+        <h2>What neither check can see</h2>
+        <h3>The Three-Lamp Test</h3>
+        <ul>
+          <li>It knows what you tell it. It does not connect to your assistant or read its settings.</li>
+          <li>It does not measure how good a vendor's filters are. It assumes any filter can fail, because the ledger shows they do.</li>
+          <li>A person who approves without reading is not a control. The test cannot tell which kind of approver you have.</li>
+          <li>The config reader recognises common MCP servers and n8n nodes by name. An unknown server should be treated as able to do anything.</li>
+        </ul>
+        <h3>The Domain Exposure Report</h3>
+        <ul>
+          <li>Public DNS only. Nothing inside your network, mailboxes or accounts.</li>
+          <li>DKIM keys under names it does not try. Each sender picks its own.</li>
+          <li>The MTA-STS policy file and the BIMI logo, which live on web servers the report does not contact.</li>
+          <li>Whether a dead alias can really be claimed, and who owns a lookalike name.</li>
+          <li>Lookalikes in other alphabets, and the long tail beyond the spellings it tries.</li>
+        </ul>
+        <p>Both are first looks. Neither is an audit, a penetration test or legal advice.</p>
+      </div>
+    </div>
+
+    <div class="section" id="data">
+      <div class="prose">
+        <h2>Data files</h2>
+        <p>Three plain JSON files, generated from the same source the site runs on. Licensed CC BY 4.0: use them anywhere, including in commercial tools, and credit ShieldDesk with a link.</p>
+      </div>
+      <ul class="files measure">
+        <li><strong>Lamp rules</strong><a href="{{href:data/rules.json}}">rules.json</a><span>Connections, settings, which lamps each lights, and the common setups.</span></li>
+        <li><strong>Incident ledger</strong><a href="{{href:data/incidents.json}}">incidents.json</a><span>{{n:incidents}} cases with date, product, finder, lamp mapping and source.</span></li>
+        <li><strong>DNS fingerprints</strong><a href="{{href:data/fingerprints.json}}">fingerprints.json</a><span>{{n:fingerprints}} patterns, as regular expressions and host suffixes.</span></li>
+      </ul>
+      <div class="prose">
+        <p>To cite: ShieldDesk, Three-Lamp rules version {{n:rules-version}}, November 2026, shielddeskhq.com/method/.</p>
+        <p class="small">Version 1, November 2026: first release.</p>
+      </div>
+    </div>
+
+    <div class="section" id="sources">
+      <div class="prose">
+        <h2>Sources</h2>
+        <ul>
+          <li><a href="https://simonwillison.net/2025/Jun/16/the-lethal-trifecta/" rel="noopener">Simon Willison, The lethal trifecta for AI agents</a>, June 2025</li>
+          <li><a href="https://ai.meta.com/blog/practical-ai-agent-security/" rel="noopener">Meta, Agents Rule of Two</a>, October 2025</li>
+          <li><a href="https://dmarc.org/2026/05/ietf-publishes-updated-dmarc-specification/" rel="noopener">DMARC.org, IETF publishes updated DMARC specification</a>, May 2026</li>
+          <li>Each case in the <a href="{{href:incidents/}}">incident ledger</a> links to its own source.</li>
+        </ul>
+      </div>
+    </div>
+
+  </div>
+</section>

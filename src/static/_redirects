@@ -1,0 +1,13 @@
+# Short addresses for sharing
+/trifecta          /lamps/       301
+/three-lamp-test   /lamps/       301
+/ledger            /incidents/   301
+/wisp              /tax/         301
+/msp               /lab/         301
+# The old email checker now lives in the domain report.
+# These lines only apply if no file exists at /checker: if you keep the old page, it still wins.
+/checker           /domain/      301
+/checker/          /domain/      301
+# The old blog index is gone for now. Temporary, so it can come back later.
+/blog              /             302
+/blog/             /             302

@@ -1,0 +1,139 @@
+<!--{"title":"Tax offices","seo":"A written security plan (WISP) for tax preparers, with an AI tools check | ShieldDesk","desc":"Build the written information security plan the FTC Safeguards Rule expects from paid tax preparers. Security Six checklist, proof log, and the section on AI tools most templates leave out.","path":"/tax/","nav":"tax","scripts":["lamps-data.js","lamps-engine.js","tax-ui.js"]}-->
+<section class="page-head">
+  <div class="wrap">
+    <h1>A written security plan for your tax office</h1>
+    <p class="lede">Every paid preparer is asked about a written information security plan at PTIN renewal. Answer ten questions and the plan writes itself as you go, including the part about AI tools that most templates leave out.</p>
+  </div>
+</section>
+
+<section class="band band--tight">
+  <div class="wrap">
+    <ol class="steps3">
+      <li><strong>Check your email domain</strong><span>See whether criminals can send mail as your office. <a href="{{href:domain/}}">Run the domain report</a></span></li>
+      <li><strong>Answer ten questions</strong><span>The IRS Security Six plus the Safeguards Rule basics, in plain English.</span></li>
+      <li><strong>Print it and sign it</strong><span>Your plan fills in as you answer. Keep it with your PTIN records.</span></li>
+    </ol>
+  </div>
+</section>
+
+<section class="band band--alt" id="ready">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>What your plan says, your office has to do</h2>
+      <p>The IRS Security Six plus the core Safeguards Rule items. Answer honestly, then keep the proof. A yes without proof counts half, because that is how an examiner sees it.</p>
+    </div>
+    <div class="ready">
+      <div class="stack g-12">
+        <p class="small" id="q-count"></p>
+        <div class="qlist" id="qlist"></div>
+      </div>
+      <aside class="sheet meter" aria-live="polite">
+        <h3>Proven so far</h3>
+        <p class="meter-num"><span id="r-score">0</span><small> of 100</small></p>
+        <div class="bar"><i id="r-bar"></i></div>
+        <h3>Fix these first</h3>
+        <ul class="gaps" id="r-gaps"></ul>
+        <a class="btn" href="#wisp">Write my plan</a>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="wisp">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>Your plan, filled in as you type</h2>
+      <p>Built on the nine elements the Safeguards Rule requires and on the IRS sample plan in Publication 5708. Your checklist answers and your two check results flow in.</p>
+    </div>
+    <div class="builder">
+      <div class="stack g-32">
+        <form class="form" id="w-form" novalidate>
+          <label class="field" for="w-firm">Firm name<input class="input" id="w-firm" autocomplete="organization" placeholder="Maple Street Tax &amp; Accounting"></label>
+          <label class="field" for="w-qi">Qualified individual (who is in charge of security)<input class="input" id="w-qi" autocomplete="name" placeholder="Owner name"></label>
+          <div class="two">
+            <label class="field" for="w-staff">People with client data access<input class="input" id="w-staff" inputmode="numeric" placeholder="3"></label>
+            <label class="field" for="w-soft">Tax software<select class="select" id="w-soft"></select></label>
+          </div>
+          <fieldset id="w-places"><legend>Where client files live</legend></fieldset>
+          <fieldset><legend>Size and setup</legend>
+            <label class="tick"><input type="checkbox" id="w-small"><span>Fewer than 5,000 clients on file</span></label>
+            <label class="tick"><input type="checkbox" id="w-remote"><span>Someone works from home or remotely</span></label>
+          </fieldset>
+          <label class="field" for="w-vendors">Vendors that touch client data<input class="input" id="w-vendors" placeholder="Tax software, e-sign, cloud storage, IT contractor"></label>
+        </form>
+        <div class="sheet stack g-10" id="w-checks"></div>
+        <div class="row g-12">
+          <button type="button" class="btn" id="w-copy">Copy the plan</button>
+          <button type="button" class="btn btn--ghost" id="w-print" data-live-only>Print or save as PDF</button>
+        </div>
+        <form class="form" name="wisp-reminders" method="POST" data-netlify="true" netlify-honeypot="bot-field" data-sd-form data-ok="Done. Two reminders a year, before PTIN renewal and before filing season.">
+          <input type="hidden" name="form-name" value="wisp-reminders"><input type="hidden" name="firm" id="rem-firm">
+          <p class="hp"><label>Leave this empty <input name="bot-field" tabindex="-1" autocomplete="off"></label></p>
+          <label class="field" for="rem-email">Email me a reminder before PTIN renewal and tax season
+            <input class="input" id="rem-email" type="email" name="email" required autocomplete="email" placeholder="you@yourtaxoffice.com">
+          </label>
+          <div class="row g-16"><button class="btn btn--ghost" type="submit">Remind me, free</button><p class="form-note" role="status">Two emails a year. Nothing else.</p></div>
+        </form>
+      </div>
+      <article class="doc" id="policy" aria-label="Your written information security plan"></article>
+    </div>
+  </div>
+</section>
+
+<section class="band band--alt">
+  <div class="wrap split">
+    <div class="stack g-20">
+      <h2>Why a tax office needs this</h2>
+      <dl class="feeds">
+        <div><dt>The law</dt><dd>The FTC Safeguards Rule treats paid tax preparers as financial institutions. It requires a written security plan.</dd></div>
+        <div><dt>Your PTIN</dt><dd>Form W-12 asks you to confirm you know about the requirement when you renew.</dd></div>
+        <div><dt>The threat</dt><dd>The IRS Security Summit warns preparers every year about phishing and stolen client data.</dd></div>
+        <div><dt>A breach</dt><dd>If 500 or more clients are affected, the FTC must be told within 30 days. A written plan is the first thing anyone asks for.</dd></div>
+        <div><dt>AI tools</dt><dd>An assistant connected to your inbox or client files is a new way for that data to leave. A plan that ignores it is already out of date.</dd></div>
+      </dl>
+    </div>
+    <div class="stack g-20">
+      <h2>Between a blank template and a consultant</h2>
+      <div class="tbl-wrap">
+        <table class="tbl cmp">
+          <thead><tr><th></th><th>IRS sample plan</th><th>Custom service</th><th>ShieldDesk</th></tr></thead>
+          <tbody>
+            <tr><td>Price</td><td>$0</td><td>About $999 a year</td><td class="us">$149 a year, planned</td></tr>
+            <tr><td>Written for your office</td><td>You fill it in alone</td><td>Yes</td><td class="us">Yes, from your answers</td></tr>
+            <tr><td>Shows what to fix</td><td>No</td><td>Varies</td><td class="us">Yes, with a proof log</td></tr>
+            <tr><td>Covers AI tools</td><td>Not specifically</td><td>Varies</td><td class="us">Yes, with a wiring check</td></tr>
+            <tr><td>Reminds you to review it</td><td>No</td><td>Varies</td><td class="us">Yes</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>Solo, for one preparer: $149 a year. Office, for up to 10 staff, adds training sign-off records, a vendor tracker and a breach call list: $349 a year. Both are planned prices. The paid plans are in early access and nothing is charged today.</p>
+      <p><a class="btn" href="{{href:#early-tax}}">Join early access</a></p>
+    </div>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap split">
+    <div class="stack g-16">
+      <h2>What preparers ask</h2>
+      <div>
+        <details class="disc"><summary>Do I really need a written plan as a one-person office?</summary><div>Yes. The FTC Safeguards Rule covers anyone who prepares tax returns for pay. Offices with fewer than 5,000 clients can skip a few formal items, and the builder adjusts for that.</div></details>
+        <details class="disc"><summary>The IRS template is free. Why use ShieldDesk?</summary><div>The IRS sample in Publication 5708 is a good structure, but you fill it in alone. ShieldDesk writes it for your office as you answer, shows what is missing, keeps track of your proof and reminds you to review it every year.</div></details>
+        <details class="disc"><summary>Do you need access to my computers or client files?</summary><div>No. The domain report reads public DNS records. Everything else comes from your own answers, which stay in your browser. ShieldDesk never sees taxpayer data.</div></details>
+        <details class="disc"><summary>What should my plan say about AI tools?</summary><div>Which AI tools staff may use, that taxpayer data never goes into personal or free AI accounts, that a person checks AI output before it reaches a client, and what any connected assistant is allowed to reach. The builder writes this section for you and adds your Three-Lamp Test result.</div></details>
+        <details class="disc"><summary>I already have a plan. Is this still useful?</summary><div>Probably. Most plans are written once and never updated. Use the checklist to see whether your office still does what the plan says, and set a reminder for your yearly review.</div></details>
+        <details class="disc"><summary>Is this legal advice?</summary><div>No. ShieldDesk gives you tools and a template based on public FTC and IRS guidance. For legal questions, speak with an attorney.</div></details>
+      </div>
+    </div>
+    <div class="stack g-16">
+      <h3>ShieldDesk never</h3>
+      <ul class="never stack g-8">
+        <li>Asks for remote access to your computers</li>
+        <li>Sees, stores or uploads taxpayer data</li>
+        <li>Calls you unannounced or pushes you to buy</li>
+        <li>Sells or shares your email address</li>
+      </ul>
+      <p class="small">Every plan is based on public FTC and IRS guidance. Tools and templates, not legal advice.</p>
+    </div>
+  </div>
+</section>
